@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AlgoQuest — Master Data Structures & Algorithms through interactive visualizations, coding challenges in Java, and gamified learning">
+    <title>AlgoQuest — DSA Mastery Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-icon">⚡</div>
+            <h2 class="loader-title">AlgoQuest</h2>
+            <p class="loader-subtitle">Preparing your arena...</p>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">AlgoQuest</span>
+            </div>
+            <div class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="#learn" class="nav-item" data-page="learn" id="nav-learn">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span class="nav-label">Learn</span>
+                </a>
+                <a href="#roadmap" class="nav-item" data-page="roadmap" id="nav-roadmap">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    <span class="nav-label">Roadmap</span>
+                </a>
+                <a href="#visualizer" class="nav-item" data-page="visualizer" id="nav-visualizer">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="nav-label">Visualizer</span>
+                </a>
+                <a href="#arena" class="nav-item" data-page="arena" id="nav-arena">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span class="nav-label">Arena</span>
+                </a>
+                <a href="#quiz" class="nav-item" data-page="quiz" id="nav-quiz">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span class="nav-label">Quiz</span>
+                </a>
+                <a href="#achievements" class="nav-item" data-page="achievements" id="nav-achievements">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    <span class="nav-label">Achievements</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-xp">
+                    <div class="sidebar-level" id="sidebar-level">Lv. 1</div>
+                    <div class="sidebar-xp-bar">
+                        <div class="sidebar-xp-fill" id="sidebar-xp-fill"></div>
+                    </div>
+                    <div class="sidebar-xp-text" id="sidebar-xp-text">0 / 100 XP</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <header class="top-bar">
+                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="top-bar-center">
+                    <span class="streak-display" id="streak-display">🔥 0 day streak</span>
+                </div>
+                <div class="top-bar-right">
+                    <span class="xp-badge" id="top-xp-badge">⚡ 0 XP</span>
+                </div>
+            </header>
+            <div id="app-content" class="app-content"></div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+    <!-- Scripts (order matters: data first, then core, then modules) -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/roadmap.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/arena.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/achievements.js"></script>
+</body>
+</html>
